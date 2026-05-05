@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosy's Sweet Corner – Tartas & Decoraciones en Madrid</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf8f3;
+    --blush: #f2c4c4;
+    --rose: #d4758a;
+    --deep: #8b3a52;
+    --gold: #c9a96e;
+    --dark: #2a1a1f;
+    --text: #4a2c35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(253, 248, 243, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212, 117, 138, 0.15);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--deep);
+    letter-spacing: 0.02em;
+  }
+
+  .logo span { color: var(--gold); font-style: italic; }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  nav ul a:hover { color: var(--rose); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(242,196,196,0.4) 0%, transparent 70%);
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.2) 0%, transparent 70%);
+    animation: float 10s ease-in-out infinite reverse;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-30px); }
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--deep);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5rem);
+    line-height: 1.1;
+    color: var(--dark);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero h1 em {
+    color: var(--rose);
+    font-style: italic;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--text);
+    max-width: 420px;
+    margin-bottom: 40px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--deep);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: all 0.3s;
+    border: 2px solid var(--deep);
+  }
+
+  .btn-primary:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212,117,138,0.4);
+  }
+
+  .btn-secondary {
+    padding: 14px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    border: 2px solid var(--deep);
+    color: var(--deep);
+    transition: all 0.3s;
+  }
+
+  .btn-secondary:hover {
+    background: var(--blush);
+    transform: translateY(-2px);
+  }
+
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .cake-display {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f9e8e8 0%, #fce4c8 50%, #f5d5e0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9rem;
+    box-shadow: 0 40px 80px rgba(139,58,82,0.2), inset 0 0 60px rgba(255,255,255,0.5);
+    position: relative;
+    animation: spin-slow 20s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    from { box-shadow: 0 40px 80px rgba(139,58,82,0.2), inset 0 0 60px rgba(255,255,255,0.5); }
+    50% { box-shadow: 0 20px 60px rgba(201,169,110,0.3), inset 0 0 80px rgba(255,255,255,0.6); }
+    to { box-shadow: 0 40px 80px rgba(139,58,82,0.2), inset 0 0 60px rgba(255,255,255,0.5); }
+  }
+
+  .floating-tag {
+    position: absolute;
+    background: white;
+    border-radius: 12px;
+    padding: 10px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--deep);
+    white-space: nowrap;
+  }
+
+  .tag-1 { top: 30px; right: -20px; animation: float 5s ease-in-out infinite; }
+  .tag-2 { bottom: 60px; left: -30px; animation: float 7s ease-in-out infinite 1s; }
+  .tag-3 { top: 50%; right: -40px; animation: float 6s ease-in-out infinite 2s; }
+
+  /* SECTION STYLES */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+
+  .section-title em { color: var(--rose); font-style: italic; }
+
+  /* SERVICIOS */
+  #servicios { background: white; }
+
+  .servicios-intro {
+    max-width: 500px;
+    margin-bottom: 64px;
+  }
+
+  .servicios-intro p {
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    color: var(--text);
+  }
+
+  .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  @media (max-width: 1100px) {
+    .servicios-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .servicio-card {
+    background: var(--cream);
+    border-radius: 24px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+
+  .servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .servicio-card:hover { transform: translateY(-8px); box-shadow: 0 20px 48px rgba(139,58,82,0.12); }
+  .servicio-card:hover::before { transform: scaleX(1); }
+
+  .servicio-icon { font-size: 2.5rem; margin-bottom: 20px; }
+
+  .servicio-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .servicio-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--text);
+  }
+
+  /* SOBRE ROSY */
+  #sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--cream);
+  }
+
+  .sobre-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .sobre-box {
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    aspect-ratio: 1;
+  }
+
+  .sobre-box:nth-child(1) { background: linear-gradient(135deg, #f9e0e0, #fce4c8); }
+  .sobre-box:nth-child(2) { background: linear-gradient(135deg, #e8f5e9, #f3e5f5); margin-top: 32px; }
+  .sobre-box:nth-child(3) { background: linear-gradient(135deg, #e3f2fd, #fce4ec); margin-top: -32px; }
+  .sobre-box:nth-child(4) { background: linear-gradient(135deg, #fff8e1, #fce4ec); }
+
+  .sobre-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--rose);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label { font-size: 0.8rem; font-weight: 500; color: var(--text); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* GALERÍA */
+  #galeria { background: var(--dark); }
+  #galeria .section-label { color: var(--gold); }
+  #galeria .section-title { color: white; }
+
+  .galeria-intro { color: rgba(255,255,255,0.6); font-weight: 300; margin-bottom: 56px; max-width: 400px; }
+
+  .galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+
+  .galeria-item {
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    transition: transform 0.3s;
+    cursor: default;
+    aspect-ratio: 1;
+  }
+
+  .galeria-item:hover { transform: scale(1.03); }
+
+  .galeria-item:nth-child(1) { background: linear-gradient(135deg, #3d1a2a, #5c2d40); grid-row: span 2; aspect-ratio: auto; }
+  .galeria-item:nth-child(2) { background: linear-gradient(135deg, #2a3d1a, #3d5c2d); }
+  .galeria-item:nth-child(3) { background: linear-gradient(135deg, #1a2a3d, #2d3d5c); }
+  .galeria-item:nth-child(4) { background: linear-gradient(135deg, #3d2a1a, #5c3d2d); grid-row: span 2; aspect-ratio: auto; }
+  .galeria-item:nth-child(5) { background: linear-gradient(135deg, #3d1a3d, #5c2d5c); }
+  .galeria-item:nth-child(6) { background: linear-gradient(135deg, #1a3d3d, #2d5c5c); }
+
+  .galeria-cta {
+    text-align: center;
+    margin-top: 48px;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+  }
+
+  /* CONTACTO */
+  #contacto { background: white; }
+
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contacto-info { }
+
+  .contacto-info p {
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 20px 24px;
+    background: var(--cream);
+    border-radius: 16px;
+  }
+
+  .contact-icon { font-size: 1.5rem; }
+
+  .contact-label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 2px; }
+  .contact-value { font-size: 0.95rem; color: var(--dark); font-weight: 400; }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #25D366;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-top: 24px;
+    transition: all 0.3s;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+  }
+
+  .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,211,102,0.4); }
+
+  .contacto-form { }
+
+  .form-group { margin-bottom: 20px; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid rgba(212,117,138,0.2);
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--dark);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--rose); }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 16px;
+    background: var(--deep);
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.05em;
+  }
+
+  .form-submit:hover {
+    background: var(--rose);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212,117,138,0.4);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.6);
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: white;
+  }
+
+  .footer-logo span { color: var(--gold); font-style: italic; }
+
+  footer p { font-size: 0.8rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; text-align: center; }
+    .hero-ctas { justify-content: center; flex-wrap: wrap; }
+    .hero-visual { margin-top: 48px; }
+    .cake-display { width: 280px; height: 280px; font-size: 6rem; }
+    .tag-1, .tag-2, .tag-3 { display: none; }
+    section { padding: 64px 24px; }
+    .servicios-grid { grid-template-columns: 1fr; }
+    #sobre { grid-template-columns: 1fr; gap: 40px; padding: 64px 24px; }
+    .galeria-grid { grid-template-columns: repeat(2, 1fr); }
+    .galeria-item:nth-child(1), .galeria-item:nth-child(4) { grid-row: span 1; aspect-ratio: 1; }
+    .contacto-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Rosy's <span>Sweet Corner</span></div>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#sobre">Sobre mí</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">✨ Tartas & Decoración de Eventos · Madrid</div>
+    <h1>Cada tarta,<br>una <em>obra de arte</em></h1>
+    <p>Tartas artesanales únicas y decoración completa de eventos para tus momentos más especiales. Comuniones, cumpleaños, bodas y más en Madrid.</p>
+    <div class="hero-ctas">
+      <a href="#contacto" class="btn-primary">Pedir presupuesto</a>
+      <a href="#galeria" class="btn-secondary">Ver galería</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="cake-display">🎂
+      <div class="floating-tag tag-1">🌸 100% Artesanal</div>
+      <div class="floating-tag tag-2">✨ Diseño único</div>
+      <div class="floating-tag tag-3">📍 Madrid</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="servicios-intro fade-in">
+    <div class="section-label">Lo que ofrezco</div>
+    <h2 class="section-title">Dulces creaciones <em>a tu medida</em></h2>
+    <p>Cada pedido es especial y único. Me adapto a tus gustos, temáticas y presupuesto para crear algo que supere tus expectativas.</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card fade-in">
+      <div class="servicio-icon">🎂</div>
+      <h3>Tartas Personalizadas</h3>
+      <p>Tartas de diseño único para cumpleaños, bodas, comuniones y cualquier celebración especial. Las creamos juntos desde cero.</p>
+    </div>
+    <div class="servicio-card fade-in">
+      <div class="servicio-icon">🧁</div>
+      <h3>Cupcakes & Mini Tartas</h3>
+      <p>Perfectos para eventos, regalos o simplemente darte un capricho. Disponibles en infinidad de sabores y decoraciones.</p>
+    </div>
+    <div class="servicio-card fade-in">
+      <div class="servicio-icon">🎉</div>
+      <h3>Decoración de Eventos</h3>
+      <p>Decoración completa para comuniones, cumpleaños, bodas y más. Mesas dulces, globos, flores, centros de mesa, photocall y mucho más.</p>
+    </div>
+    <div class="servicio-card fade-in">
+      <div class="servicio-icon">🍬</div>
+      <h3>Candy Bar & Mesas Dulces</h3>
+      <p>Montamos una mesa dulce espectacular para tu evento con golosinas, cupcakes, tartas y decoración temática coordinada.</p>
+    </div>
+    <div class="servicio-card fade-in">
+      <div class="servicio-icon">🎈</div>
+      <h3>Globos & Flores</h3>
+      <p>Arcos de globos, columnas, centros de mesa con flores y globos. Todo coordinado con los colores y temática de tu celebración.</p>
+    </div>
+    <div class="servicio-card fade-in">
+      <div class="servicio-icon">📸</div>
+      <h3>Photocall & Ambientación</h3>
+      <p>Creamos el photocall perfecto y ambientamos cada rincón de tu evento para que todo quede precioso en las fotos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE ROSY -->
+<section id="sobre">
+  <div class="sobre-visual fade-in">
+    <div class="sobre-box">🎂</div>
+    <div class="sobre-box">🌹</div>
+    <div class="sobre-box">✨</div>
+    <div class="sobre-box">🎀</div>
+  </div>
+  <div class="sobre-text fade-in">
+    <div class="section-label">Sobre mí</div>
+    <h2 class="section-title">Hola, soy <em>Rosy</em></h2>
+    <p>Llevo años convirtiendo sueños en tartas. Mi pasión por la repostería artesanal me llevó a crear Rosy's Sweet Corner, donde cada creación lleva el mismo amor y dedicación de siempre.</p>
+    <p>Trabajo con ingredientes de calidad y pongo todo mi arte en cada detalle, desde el bizcocho hasta la última decoración. Si lo imaginas, yo lo creo.</p>
+    <div class="stats">
+      <div>
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Tartas creadas</span>
+      </div>
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Artesanal</span>
+      </div>
+      <div>
+        <span class="stat-num">❤️</span>
+        <span class="stat-label">Con amor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div class="section-label fade-in">Galería</div>
+  <h2 class="section-title fade-in">Mis <em>creaciones</em></h2>
+  <p class="galeria-intro fade-in">Una pequeña muestra de lo que puedo crear para ti. Cada tarta es única y especial.</p>
+  <div class="galeria-grid">
+    <div class="galeria-item fade-in">🎂</div>
+    <div class="galeria-item fade-in">🧁</div>
+    <div class="galeria-item fade-in">🌹</div>
+    <div class="galeria-item fade-in">🎀</div>
+    <div class="galeria-item fade-in">✨</div>
+    <div class="galeria-item fade-in">🌸</div>
+  </div>
+  <p class="galeria-cta fade-in">¿Quieres ver más? Escríbeme por WhatsApp y te mando el catálogo completo 🎂</p>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-label fade-in">Contacto</div>
+  <h2 class="section-title fade-in">Hablemos de tu <em>tarta soñada</em></h2>
+  <div class="contacto-grid">
+    <div class="contacto-info fade-in">
+      <p>¿Tienes una celebración especial? Cuéntame qué necesitas y preparo un presupuesto personalizado sin compromiso. ¡Me encanta hacer realidad tus ideas!</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Ubicación</div>
+          <div class="contact-value">Madrid, España</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-value">+34 656 273 240</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Pedidos con antelación</div>
+          <div class="contact-value">Mínimo 5-7 días antes</div>
+        </div>
+      </div>
+
+      <a href="https://wa.me/34656273240?text=Hola%20Rosy!%20Me%20gustar%C3%ADa%20pedir%20una%20tarta%20personalizada%20%F0%9F%8E%82" class="whatsapp-btn" target="_blank">
+        💬 Escríbeme por WhatsApp
+      </a>
+    </div>
+
+    <div class="contacto-form fade-in">
+      <div class="form-group">
+        <label>Tu nombre</label>
+        <input type="text" placeholder="¿Cómo te llamas?">
+      </div>
+      <div class="form-group">
+        <label>Tipo de celebración</label>
+        <select>
+          <option value="">Selecciona una opción</option>
+          <option>Tarta de cumpleaños</option>
+          <option>Tarta de boda</option>
+          <option>Tarta de comunión / bautizo</option>
+          <option>Decoración de cumpleaños</option>
+          <option>Decoración de comunión</option>
+          <option>Decoración de boda</option>
+          <option>Mesa dulce / Candy Bar</option>
+          <option>Photocall</option>
+          <option>Evento de empresa</option>
+          <option>Todo incluido (tarta + decoración)</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Fecha del evento</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Cuéntame tu idea</label>
+        <textarea placeholder="Describe la tarta que imaginas: temática, colores, número de personas, sabores... ¡cuanto más me cuentes, mejor!"></textarea>
+      </div>
+      <button class="form-submit" onclick="sendWhatsApp()">Enviar por WhatsApp 🎂</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Rosy's <span>Sweet Corner</span></div>
+  <p>© 2024 Rosy's Sweet Corner · Madrid · Hecho con 🤍</p>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // WhatsApp form
+  function sendWhatsApp() {
+    const nombre = document.querySelector('input[placeholder="¿Cómo te llamas?"]').value;
+    const celebracion = document.querySelector('select').value;
+    const fecha = document.querySelector('input[type="date"]').value;
+    const idea = document.querySelector('textarea').value;
+
+    let msg = `Hola Rosy! 🎂 Me gustaría pedir una tarta personalizada.\n\n`;
+    if (nombre) msg += `*Nombre:* ${nombre}\n`;
+    if (celebracion) msg += `*Celebración:* ${celebracion}\n`;
+    if (fecha) msg += `*Fecha:* ${fecha}\n`;
+    if (idea) msg += `*Mi idea:* ${idea}\n`;
+
+    const url = `https://wa.me/34656273240?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  // Smooth nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
